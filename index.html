@@ -1,136 +1,41 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-  <script>
-  if (localStorage.getItem('isAuthenticated') !== 'true') {
-    window.location.replace('login.html');
-  }
-</script>
-  <title>The Russia-Ukraine losses</title>
-  <link href="./resources/losses.css" rel="stylesheet" type="text/css" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
-  <link rel="stylesheet" type="text/css" href="https://npmcdn.com/flatpickr/dist/themes/material_red.css">
-  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+  <meta charset="UTF-8">
+  <title>Losses Dashboard — Login</title>
+  <style>
+    body { font-family: sans-serif; display: flex; justify-content: center; margin-top: 100px; }
+    form { display: flex; flex-direction: column; gap: 12px; width: 280px; }
+    .error { color: red; display: none; font-size: 14px; }
+  </style>
 </head>
-
 <body>
-  <header style="display: flex; justify-content: space-between; align-items: center; padding: 0 20px;">
-    <p>Losses statistics in Russia-Ukraine war</p>
-    <button id="logout-btn" style="padding: 6px 14px; cursor: pointer;">Log out</button>
-  </header>
-  <!-- Main Content -->
-  <div class="main-content">
-    <section id="filtersSection">
-      <div id="filters">
-        <!-- Weapon platforms -->
-        <div>
-          <label for="weaponPlatformDropdown" id="weaponPlatformText">Weapons platform:</label>
-          <select id="weaponPlatformDropdown" onchange="updateModels()">
-          </select>
-        </div>
-        <!-- Models of selected military equipment -->
-        <div>
-          <label for="modelDropdown" id="modelText">Model:</label>
-          <select id="modelDropdown">
-            <!-- Options will be dynamically added using JavaScript -->
-          </select>
-        </div>
-        <!-- State of equipment -->
-        <div>
-          <label for="stateDropdown" id="stateText">State (e.g. destroyed):</label>
-          <select id="stateDropdown">
-            <option value="allStates">All</option>
-            <option value="destroyed">Destroyed</option>
-            <option value="damaged">Damaged</option>
-            <option value="abandoned">Abandoned</option>
-            <option value="captured">Captured</option>
-            <option value="damagedAndAbandoned">Damaged and abandoned</option>
-            <option value="capturedAndDestroyed">Captured and destroyed</option>
-          </select>
-        </div>
-        <!-- Date -->
-        <div>
-          <label for="startDate" id="startDateText">Start date:</label>
-          <input type="text" id="startDate" placeholder="Enter start date">
-        </div>
-        <div>
-          <label for="endDate" id="endDateText">End date:</label>
-          <input type="text" id="endDate" placeholder="Enter start date">
-        </div>
-        <!--Is Soviet Union production-->
-        <div>
-          <label for="scales" id="sovietUnionText">Soviet Union production:</label>
-          <input type="checkbox" id="sovietUnion" unchecked />
-          <span class="checkmark"></span>
-        </div>
-      </div>
-      <!-- Button with onclick event that displays results -->
-      <div id="buttonResults">
-        <button id="checkLosses">Check losses</button>
-        <div class="info-icon" onclick="showInfoPopup()"><img id="infoIcon" alt="Check losses info" src="./resources/img/info.png" /></div>
-      </div>
+  <form id="login-form">
+    <h2>Sign In</h2>
+    <label for="username">Username</label>
+    <input id="username" type="text" placeholder="Enter username" required />
 
-      <div class="popup" id="infoPopup">
-        <div class="popup-content">
-          <span class="close-btn" onclick="hideInfoPopup()">&times;</span>
-          <p>Extracted data originating from Jakub Janovsky's Twitter account: https://twitter.com/Rebel44CZ.</p>
-          <br>
-          <p>The list only includes destroyed vehicles and equipment of which photo or videographic evidence is available.
-            The amount of equipment destroyed is significantly higher than recorded.
-            The list is constantly updated as additional footage becomes available.</p>
-        </div>
-      </div>
-    </section>
+    <label for="password">Password</label>
+    <input id="password" type="password" placeholder="Enter password" required />
 
-    <section id="results">
-      <!-- Container to display results -->
-      <div id="lossesResults">
-        <div class="losses">
-          <div class="center">
-            <div class="content">
-              <h2>Ukraine losses:</h2>
-              <div id="ukrLosses"></div>
-            </div>
-          </div>
-        </div>
-        <div class="losses">
-          <div class="center">
-            <div class="content">
-              <h2>Russia losses:</h2>
-              <div id="rusLosses"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+    <button type="submit">Log in</button>
+    <p style="font-size: 13px; color: #555;">Demo access: <b>admin</b> / <b>losses2026</b></p>
+    <div id="error-msg" class="error" data-testid="error-message">Invalid username or password</div>
+  </form>
 
-    <section id="charts">
-      <!-- Comparison chart -->
-    </section>
-  </div>
-  <!-- Footer -->
-  <footer>
-    <div class="content">
-      <span class="copyright">© 2024 The Russia-Ukraine losses</span>
-      <br>
-      <span>Extracted data originating from Jakub Janovsky's Twitter account: https://twitter.com/Rebel44CZ</span>
-    </div>
-  </footer>
-    <script>
-    document.getElementById('logout-btn').addEventListener('click', () => {
-      localStorage.removeItem('isAuthenticated');
-      window.location.href = 'login.html';
+  <script>
+    document.getElementById('login-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const user = document.getElementById('username').value;
+      const pass = document.getElementById('password').value;
+
+      if (user === 'admin' && pass === 'losses2026') {
+        localStorage.setItem('isAuthenticated', 'true');
+        window.location.href = 'index.html';
+      } else {
+        document.getElementById('error-msg').style.display = 'block';
+      }
     });
   </script>
-
 </body>
-
-<!-- Include your JavaScript file -->
-<script src="calendar.js"></script>
-<script src="data.js"></script>
-<script src="logic.js"></script>
-
 </html>
-<!-- https://www.oryxspioenkop.com/2022/02/attack-on-europe-documenting-ukrainian.html -->
-<!-- https://www.oryxspioenkop.com/2022/02/attack-on-europe-documenting-equipment.html 14120 -->

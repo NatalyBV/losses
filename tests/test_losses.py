@@ -45,3 +45,33 @@ def test_check_losses_tooltip_opens_notification(page: Page):
         "The amount of equipment destroyed is significantly higher than recorded. "
         "The list is constantly updated as additional footage becomes available."
     )
+
+
+def test_invalid_state_selection(page: Page):
+    """Attempt to select a non‑existent option in the state dropdown and verify that the selection remains unchanged."""
+    page.goto("")
+    state_select = page.locator("#stateDropdown")
+    # Capture the current selected value
+    current_value = state_select.input_value()
+    # Try selecting a non‑existent option
+    try:
+        state_select.select_option(label="Non-existent")
+    except Exception:
+        # If an exception occurs, the test should still verify that the selection hasn't changed
+        pass
+    # Verify that the selected value is still the original one
+    new_value = state_select.input_value()
+    assert new_value == current_value, "State selection changed after attempting to select a non‑existent option"
+
+
+def test_check_losses_button_disabled_without_state(page: Page):
+    """Verify that the 'Check losses' button is disabled until a state is selected, then becomes enabled."""
+    page.goto("")
+    check_button = page.locator("#checkLosses")
+    # Initially the button should be disabled
+    expect(check_button).to_be_disabled()
+    # Select a state
+    state_select = page.locator("#stateDropdown")
+    state_select.select_option(label="Destroyed")
+    # After selecting a state, the button should be enabled
+    expect(check_button).to_be_enabled()

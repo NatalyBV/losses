@@ -1,41 +1,81 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <title>Losses Dashboard — Login</title>
-  <style>
-    body { font-family: sans-serif; display: flex; justify-content: center; margin-top: 100px; }
-    form { display: flex; flex-direction: column; gap: 12px; width: 280px; }
-    .error { color: red; display: none; font-size: 14px; }
-  </style>
+  <link href="./resources/losses.css" rel="stylesheet" type="text/css" />
 </head>
+
 <body>
-  <form id="login-form">
-    <h2>Sign In</h2>
-    <label for="username">Username</label>
-    <input id="username" type="text" placeholder="Enter username" required />
+  <div class="login-container">
+    <form id="login-form" class="login-box">
+      <h2>Sign In</h2>
+      <label for="username">Username</label>
+      <input id="username" type="text" placeholder="Enter username" required />
 
-    <label for="password">Password</label>
-    <input id="password" type="password" placeholder="Enter password" required />
+      <label for="password">Password</label>
+      <input id="password" type="password" placeholder="Enter password" required />
 
-    <button type="submit">Log in</button>
-    <p style="font-size: 13px; color: #555;">Demo access: <b>admin</b> / <b>losses2026</b></p>
-    <div id="error-msg" class="error" data-testid="error-message">Invalid username or password</div>
-  </form>
+      <button type="submit" id="loginBtn">Log in</button>
+
+      <div class="demo-hint">
+        <p>Demo access: <b>admin</b> / <b>losses2026</b></p>
+        <p>Test cases: <b>locked_user</b>, <b>expired_user</b> (pass: <b>losses2026</b>)</p>
+      </div>
+
+      <div id="error-msg" class="error" data-testid="error-message"></div>
+    </form>
+  </div>
 
   <script>
-    document.getElementById('login-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const user = document.getElementById('username').value;
-      const pass = document.getElementById('password').value;
+    const USERS = {
+      admin: { pass: 'losses2026', status: 'active' },
+      locked_user: { pass: 'losses2026', status: 'locked' },
+      expired_user: { pass: 'losses2026', status: 'expired' }
+    };
 
-      if (user === 'admin' && pass === 'losses2026') {
-        localStorage.setItem('isAuthenticated', 'true');
-        window.location.href = 'index.html';
-      } else {
-        document.getElementById('error-msg').style.display = 'block';
+    const form = document.getElementById('login-form');
+    const errorMsg = document.getElementById('error-msg');
+
+    function showError(text) {
+      errorMsg.textContent = text;
+      errorMsg.style.display = 'block';
+    }
+
+    // Hide error message when user starts typing
+    document.getElementById('username').addEventListener('input', () => errorMsg.style.display = 'none');
+    document.getElementById('password').addEventListener('input', () => errorMsg.style.display = 'none');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+
+      const userRecord = USERS[username];
+
+      // Checking for invalid username or password
+      if (!userRecord || userRecord.pass !== password) {
+        showError('Invalid username or password');
+        return;
       }
+
+      // Checking for locked or expired accounts
+      if (userRecord.status === 'locked') {
+        showError('Your account has been locked. Please contact support.');
+        return;
+      }
+
+      if (userRecord.status === 'expired') {
+        showError('Your account has expired. Please renew your access.');
+        return;
+      }
+
+      // Successful login
+      localStorage.setItem('isAuthenticated', 'true');
+      window.location.href = 'home.html';
     });
   </script>
 </body>
+
 </html>
